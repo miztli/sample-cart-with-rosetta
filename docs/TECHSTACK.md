@@ -12,7 +12,7 @@
 
 ## Target (planned, not yet implemented)
 
-Source: `initial-requirements.md`; decisions confirmed 2026-11-28. Architecture: `docs/ARCHITECTURE.md`.
+Source: `requirements/initial-requirements.md`; decisions confirmed 2026-11-28. Architecture: `docs/ARCHITECTURE.md`.
 
 | Layer | Technology | Version |
 |---|---|---|

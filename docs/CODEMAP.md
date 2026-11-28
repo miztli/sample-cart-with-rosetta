@@ -10,7 +10,6 @@ Scope: git-tracked and untracked non-ignored files; `.idea/` excluded. Source co
 - .prettierignore
 - README.md
 - gain.json
-- initial-requirements.md
 
 
 ## agents (3 files) — Agent state files and temporary working area
@@ -28,4 +27,9 @@ Scope: git-tracked and untracked non-ignored files; `.idea/` excluded. Source co
 - DEPENDENCIES.md
 - TECHSTACK.md
 - TODO.md
+
+
+## requirements (1 files) — Project files
+
+- initial-requirements.md
 

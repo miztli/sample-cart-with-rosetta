@@ -7,7 +7,7 @@
 ## Baseline (2026-11-28)
 
 - Nothing implemented. 0 source files, no package manifests, no build/run/test commands.
-- Present: requirements (`initial-requirements.md`), SDLC setup (`gain.json`), Rosetta docs (`docs/`, `agents/`), JetBrains config (`.idea/`).
+- Present: requirements (`requirements/initial-requirements.md`), SDLC setup (`gain.json`), Rosetta docs (`docs/`, `agents/`), JetBrains config (`.idea/`).
 - web, bff, backend, Temporal, Postgres: not started (target only).
 
 ## Change log

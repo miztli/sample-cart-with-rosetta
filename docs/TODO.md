@@ -15,7 +15,7 @@
 - `gain.json` `ux_project` is a Make file (not Design); confirm design-to-code tooling works with it. A19 remainder: CSS approach, tokens.
 
 ### HIGH | before first feature | Author approved requirements for the 4 pages | docs/REQUIREMENTS/
-- Source: `initial-requirements.md` + decisions in `docs/CONTEXT.md`; use Rosetta requirements-authoring-flow. Folder does not exist yet.
+- Source: `requirements/initial-requirements.md` + decisions in `docs/CONTEXT.md`; use Rosetta requirements-authoring-flow. Folder does not exist yet.
 
 ### MEDIUM | at scaffolding | Scaffold web/{shell,catalog,checkout}, bff/, backend/ + Docker Compose; pin exact versions; per-service build/test commands | ARCHITECTURE.md#how-tos
 - Layout: ARCHITECTURE.md#workspace-structure. Versions: TECHSTACK.md#version-policy. A24, A25. Then regenerate CODEMAP, fill DEPENDENCIES.

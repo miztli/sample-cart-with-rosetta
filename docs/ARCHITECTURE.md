@@ -7,7 +7,7 @@
 ## Status
 
 - TARGET, NOT IMPLEMENTED. Greenfield, 0 source files (2026-11-28).
-- Source of target: `initial-requirements.md` "Target architecture"; SDLC choices: `gain.json`.
+- Source of target: `requirements/initial-requirements.md` "Target architecture"; SDLC choices: `gain.json`.
 - Technical decisions A6-A10, A18 confirmed by user 2026-11-28. Service names `web`, `bff`, `backend` confirmed.
 
 ## Target topology

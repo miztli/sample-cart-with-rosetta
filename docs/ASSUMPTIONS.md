@@ -1,6 +1,6 @@
 # ASSUMPTIONS
 
-> Purpose: single register of unknowns, open decisions, and assumptions not settled by `initial-requirements.md` or `gain.json`.
+> Purpose: single register of unknowns, open decisions, and assumptions not settled by `requirements/initial-requirements.md` or `gain.json`.
 > Content: one row per item: ID, unknown, proposal (NOT a decision), confidence in proposal, where the answer goes when resolved.
 > Style: tables by priority, greppable IDs `A#`. Rules: never act on a proposal as fact; ask user; on resolution move the answer to the target file and mark the row `RESOLVED <date>: <answer>`.
 

@@ -2,7 +2,7 @@
 
 > Purpose: business context, users, and expected behavior of the shop (target state).
 > Content: domain, pages, user flows, business rules, glossary. No technology, no changelog.
-> Style: terse bullets, greppable headers. Raw source: `initial-requirements.md`. Tech: `docs/ARCHITECTURE.md`. Open questions: `docs/ASSUMPTIONS.md` (IDs `A#`). UI design source: Figma Make file (`gain.json` `ux_project`).
+> Style: terse bullets, greppable headers. Raw source: `requirements/initial-requirements.md`. Tech: `docs/ARCHITECTURE.md`. Open questions: `docs/ASSUMPTIONS.md` (IDs `A#`). UI design source: Figma Make file (`gain.json` `ux_project`).
 
 ## Purpose
 
