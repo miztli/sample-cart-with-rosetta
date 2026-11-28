@@ -38,10 +38,13 @@ Understand how everything builds together as a software engineer starting the AI
 - node.js
 - springboot
 - postgres
+- temporal.io
 
 The initial proposal is to leverage AI tools: Claude + Rosetta as build tool foundation.
 
-Then,
-1. Building the frontend using micro frontends + next.js + figma in order to understand how they work and integrate together.
-2. BFF layer as middleware between the front end and the BE services.
-3. BE layer that handles all data processing java 21 + springboot + postgres + temporal.io
+### Target architecture
+1. UI stack: Figma -> MCP -> Next.js -> BFF
+2. BFF stack: Node.js -> BE
+3. BE: (java 21 + springboot) 
+   -> Temporal.io 
+   -> Postgres
