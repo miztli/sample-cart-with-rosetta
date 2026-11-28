@@ -1,0 +1,27 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE (JetBrains) noise; shared .idea config stays tracked
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+.idea/dataSources/
+.idea/dataSources.local.xml
+
+# Dependencies and build output
+node_modules/
+.next/
+build/
+target/
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+
+# Rosetta
+agents/TEMP/
+refsrc/
+!refsrc/INDEX.md

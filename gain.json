@@ -1,0 +1,57 @@
+{
+  "description": "Sample shopping cart app (home, product details, cart, order details) built as an AI-assisted learning project with Claude + Rosetta.",
+  "servicesDescription": {
+    "web": "Next.js Multi-Zones micro frontends: web/shell (layout, header, cart badge), web/catalog (home, product details), web/checkout (cart, order details); UI from Figma Make via MCP",
+    "bff": "Node.js backend-for-frontend; REST/JSON API for the UI; calls backend REST",
+    "backend": "Java 21 Spring Boot modular monolith: catalog, cart, order, payment-mock modules + Temporal worker (order submission saga); Postgres; contract-first OpenAPI"
+  },
+  "codingAgents": [
+    "claude-code"
+  ],
+  "sdlc": {
+    "issue_tracker": "GitHub Issues",
+    "issue_tracker_project": "https://github.com/miztli/sample-cart-with-rosetta/issues",
+    "wiki": "[WIKI - e.g. Confluence, Notion, GitHub Wiki]",
+    "wiki_project": "[WIKI_URL - e.g. https://myorg.atlassian.net/wiki/...]",
+    "test_management": "[TEST_MANAGEMENT - e.g. TestRail, Zephyr; omit if not used]",
+    "test_management_project": "[TEST_MANAGEMENT_PROJECT - project key or URL]",
+    "scm": "GitHub",
+    "scm_project": "https://github.com/miztli/sample-cart-with-rosetta",
+    "build_management": "[BUILD_MANAGEMENT - e.g. GitHub Actions, Jenkins, CircleCI]",
+    "build_management_project": "[BUILD_MANAGEMENT_URL - e.g. https://github.com/org/repo/actions]",
+    "ux": "Figma (Figma Make file)",
+    "ux_project": "https://www.figma.com/make/bqtEwMpfJiHRjcfHPZCC6F/Sample-Shop-App",
+    "infrastructure": "Docker Compose",
+    "infrastructure_project": "[PROPOSAL] compose file at repo root (alt: infra/); confirm at scaffolding",
+    "iac": "[IAC_TOOL - e.g. Terraform, Pulumi, CDK; omit if not applicable]",
+    "iac_project": "[IAC_PROJECT - project or workspace name]",
+    "hosting": "Local (developer machine)",
+    "hosting_project": "[HOSTING_PROJECT - project or account name]",
+    "monitoring": "[MONITORING - e.g. Prometheus, Datadog, New Relic]",
+    "monitoring_project": "[MONITORING_PROJECT - dashboard URL or project name]",
+    "logging": "[LOGGING - e.g. Grafana, Splunk, ELK]",
+    "logging_project": "[LOGGING_PROJECT - dashboard URL or project name]",
+    "security": "[SECURITY_TOOL - e.g. Vault, AWS Secrets Manager; omit if not applicable]",
+    "security_project": "[SECURITY_PROJECT - project or namespace]",
+    "collaboration_project": "[COLLABORATION_PROJECT - team or community name]",
+    "unit_tests": "in-repository",
+    "integration_tests": "in-repository",
+    "e2e_tests": "in-repository",
+    "performance_tests": "[PERFORMANCE_TESTS_LOCATION - omit if none]",
+    "testing_harness": "[TESTING_HARNESS - main test entry point or script name; omit if standard]",
+    "code_graph": "none (docs/CODEMAP.md only)"
+  },
+  "vocabulary": {
+    "BFF": "Backend-for-frontend: Node.js layer between Next.js UI and Spring Boot backend",
+    "MFE": "Micro frontend: independently built/deployed UI slice",
+    "Zone": "Next.js Multi-Zones app; one MFE: shell, catalog, checkout",
+    "Ranking": "Product rating shown on catalog and details pages",
+    "Variant": "Product + color + size; the unit put in the cart and stocked",
+    "Reservation": "Stock held at submit before payment; released on payment failure, committed on success",
+    "Subtotal": "Sum of item price x quantity before adjustments",
+    "Total": "Amount due; equals Subtotal in v1 (no tax, shipping, discount)"
+  },
+  "versions": {
+    "rosetta": "3.1.21"
+  }
+}
