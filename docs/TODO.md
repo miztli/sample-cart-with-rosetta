@@ -18,7 +18,7 @@
 - Source: `requirements/initial-requirements.md` + decisions in `docs/CONTEXT.md`; use Rosetta requirements-authoring-flow. Foundation requirements done (`docs/REQUIREMENTS/foundation/`); page requirements pending.
 
 ### HIGH | before scaffolding | Tech specs for foundation | plans/
-- Decide: correlation ID header name, line-counting rule for size limits, test frameworks (A25), Basic credential env var names, generated-code folder for backend.
+- Decide: line-counting rule for size limits, test frameworks (A25), generated-code folder for backend. Done: correlation header `X-Correlation-Id`, Basic credential env vars (ARCHITECTURE#configuration).
 
 ### MEDIUM | at scaffolding | Scaffold web/{shell,catalog,checkout}, bff/, backend/ + Docker Compose; pin exact versions; per-service build/test commands | ARCHITECTURE.md#how-tos
 - Layout: ARCHITECTURE.md#workspace-structure. Versions: TECHSTACK.md#version-policy. A24, A25. Then regenerate CODEMAP, fill DEPENDENCIES.

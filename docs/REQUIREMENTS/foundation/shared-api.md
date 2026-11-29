@@ -174,13 +174,13 @@
      depends=""
      implementation="NotStarted">
   <title>Correlation ID across layers</title>
-  <statement>The web server shall create a correlation ID for each incoming browser request and send it on every call to the bff; the bff shall send it on every call to the backend. bff and backend shall reuse a received correlation ID and create one when none is received. Every log entry and every error response shall include it.</statement>
+  <statement>The correlation ID travels in the HTTP header `X-Correlation-Id`. The web server shall create a correlation ID for each incoming browser request and send it on every call to the bff; the bff shall send it on every call to the backend. bff and backend shall reuse a received correlation ID and create one when none is received. Every log entry and every error response shall include it.</statement>
   <rationale>One ID across three layers lets a developer trace a failure end to end.</rationale>
   <acceptance>
     <criteria id="NFR-REL-0001.AC1" ears="event" when="one browser request causes a bff call and a backend call" system="web server, bff and backend" shall="log the same correlation ID"/>
     <criteria id="NFR-REL-0001.AC2" ears="event" when="the bff receives a request without a correlation ID" system="the bff" shall="create one and use it in its log, its backend call, and its response"/>
   </acceptance>
   <implementationNotes></implementationNotes>
-  <notes>Header name decided in tech specs.</notes>
+  <notes></notes>
 </req>
 ```

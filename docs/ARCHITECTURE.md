@@ -92,7 +92,7 @@ flowchart LR
 - Service auth: HTTP Basic, one credential per caller (web server -> bff, bff -> backend); each layer accepts only its expected caller; no authorization server. Plain HTTP inside Compose is an accepted local risk.
 - Contracts: bff and backend contract-first OpenAPI 3.1; human-reviewed before implementation; consumers use generated clients.
 - Errors: `{ correlationId, errors: [{ code, description }] }` with a fixed code catalog; upstream codes (502/503/504) only from bff.
-- Correlation ID: created by web server, propagated to bff and backend, in every log line and error body.
+- Correlation ID: header `X-Correlation-Id`; created by web server, propagated to bff and backend, in every log line and error body.
 - Resilience: timeouts browser -> web 14 s, web -> bff 12 s, bff -> backend 10 s; circuit breaker per REST integration.
 - Quality gates per project: format, lint, types, complexity (<= 10, function <= 50 lines, file <= 400 lines, production code), unit + integration tests, branch coverage >= 90% (generated code excluded).
 
@@ -119,6 +119,15 @@ compose file  PROPOSAL: repo root (alt: infra/); confirm at scaffolding
 - Environments: local only for now (`gain.json` hosting = Local, Docker Compose).
 - Runtime: full stack starts with one Docker Compose command; each project also starts standalone with its own toolchain (NFR-PORT-0001, NFR-PORT-0002).
 - Secrets (Basic credentials, DB password) only via env; never in tracked files or logs.
+- Basic credential env vars (naming standard: `inbound_` = credential this service accepts, `outbound_` = credential this service sends):
+
+| Project | Inbound (checks `Authorization` header against) | Outbound (sends in `Authorization` header) |
+|---|---|---|
+| web zones | - | `outbound_basic_auth_user`, `outbound_basic_auth_secret` (to bff) |
+| bff | `inbound_basic_auth_user`, `inbound_basic_auth_secret` (web server credential) | `outbound_basic_auth_user`, `outbound_basic_auth_secret` (to backend) |
+| backend | `inbound_basic_auth_user`, `inbound_basic_auth_secret` (bff credential) | - |
+
+- Pairing: web `outbound_*` = bff `inbound_*`; bff `outbound_*` = backend `inbound_*`. bff refuses to start if its inbound and outbound credentials are equal (NFR-SEC-0007).
 
 ## Testing
 
