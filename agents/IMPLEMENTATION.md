@@ -19,3 +19,7 @@
 ### Workspace init (Rosetta 3.1.21): DONE, 2026-11-28
 
 - Added docs: CONTEXT, ARCHITECTURE, ASSUMPTIONS, TODO, TECHSTACK, DEPENDENCIES, CODEMAP; agents: IMPLEMENTATION, MEMORY; `gain.json`; `.gitignore`, `.prettierignore`.
+
+### Foundation requirements (Rosetta requirements-authoring-flow): DONE, 2026-11-28
+
+- Added `docs/REQUIREMENTS/` (INDEX, CHANGES, GLOSSARY, QUESTIONS, foundation/*): 41 approved units, 4 removed. Synced ARCHITECTURE, TECHSTACK, ASSUMPTIONS (A24), TODO. No code yet.

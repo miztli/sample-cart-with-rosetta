@@ -1,0 +1,5 @@
+# CHANGES.md: Requirements change log
+
+- 2026-11-28: Added foundation requirements: shared quality, API, security, resilience; web, bff, backend; glossary, questions, traceability. Approved by miztli melgoza.
+- 2026-11-28: Service auth switched from OAuth2 client credentials to HTTP Basic (one credential per caller). Removed NFR-SEC-0001, 0003, 0004, 0006; added NFR-SEC-0007; reworded NFR-SEC-0002, 0005, 0101, INT-ERR-0004, NFR-REL-0003, 0006, 0101, 0200, NFR-MAIN-0003, 0100, 0101, 0200. Re-approved.
+- 2026-11-28: Added NFR-PORT-0001 (Docker Compose runtime) and NFR-PORT-0002 (standalone start per project). Approved.

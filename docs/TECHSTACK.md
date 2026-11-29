@@ -16,13 +16,13 @@ Source: `requirements/initial-requirements.md`; decisions confirmed 2026-11-28. 
 
 | Layer | Technology | Version |
 |---|---|---|
-| UI | Next.js Multi-Zones (zones: shell, catalog, checkout); designs from Figma Make via Figma MCP | latest stable at scaffold |
-| BFF | Node.js; REST/JSON | latest LTS at scaffold |
+| UI | Next.js Multi-Zones, TypeScript (zones: shell, catalog, checkout); designs from Figma Make via Figma MCP | latest stable at scaffold |
+| BFF | Node.js, TypeScript; REST/JSON, contract-first OpenAPI 3.1 | latest LTS at scaffold |
 | Backend | Java 21, Spring Boot modular monolith; REST/JSON, contract-first OpenAPI | Java 21 (fixed); Spring Boot latest stable at scaffold |
 | Workflow | Temporal.io (server + Java SDK worker in backend) | latest stable at scaffold |
 | Database | PostgreSQL | latest stable at scaffold |
 | Hosting | Local Docker Compose | latest stable at scaffold |
-| Tests | Unit, integration, e2e (in-repo); frameworks A25 | TBD |
+| Tests | Unit, integration, e2e (in-repo); branch coverage >= 90% per project; frameworks A25 | TBD |
 | AI tooling | Claude Code, Rosetta plugin | Rosetta 3.1.21 |
 
 ## Version policy
