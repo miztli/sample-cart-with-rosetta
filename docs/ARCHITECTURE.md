@@ -133,7 +133,9 @@ compose file  PROPOSAL: repo root (alt: infra/); confirm at scaffolding
 
 - Levels: unit, integration (real Postgres/Temporal; other layers stubbed per contract), e2e (web only, real browser, full stack); all in-repo. Performance tests: none.
 - Coverage: branch >= 90% per project, unit + integration together. Rules: `docs/REQUIREMENTS/foundation/shared-quality.md`.
-- Frameworks per layer: undecided (A25). Test entry point: one full-check command per project, not yet created.
+- Frameworks: TypeScript projects use Vitest (V8 coverage), React Testing Library and MSW for contract stubs; backend uses JUnit 5, AssertJ, Mockito, Testcontainers (PostgreSQL), Temporal TestWorkflowEnvironment and JaCoCo; E2E uses Playwright. Test entry point: one full-check command per project, not yet created.
+- Size limits: counted lines and sized functions as defined in `docs/REQUIREMENTS/GLOSSARY.md`; ESLint for TypeScript, Checkstyle and PMD NcssCount for Java.
+- Backend generated code: build output only (`build/generated/openapi/` or `target/generated-sources/openapi/`), not committed.
 
 ## Styling
 

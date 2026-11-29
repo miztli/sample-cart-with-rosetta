@@ -22,7 +22,8 @@ Source: `requirements/initial-requirements.md`; decisions confirmed 2026-11-28. 
 | Workflow | Temporal.io (server + Java SDK worker in backend) | latest stable at scaffold |
 | Database | PostgreSQL | latest stable at scaffold |
 | Hosting | Local Docker Compose | latest stable at scaffold |
-| Tests | Unit, integration, e2e (in-repo); branch coverage >= 90% per project; frameworks A25 | TBD |
+| Tests | TypeScript: Vitest (V8 coverage), React Testing Library, MSW. Java: JUnit 5, AssertJ, Mockito, Testcontainers, Temporal TestWorkflowEnvironment, JaCoCo. E2E: Playwright. Branch coverage >= 90% per project | latest stable at scaffold |
+| Code quality | TypeScript: ESLint, Prettier. Java: Checkstyle, PMD (NcssCount) | latest stable at scaffold |
 | AI tooling | Claude Code, Rosetta plugin | Rosetta 3.1.21 |
 
 ## Version policy

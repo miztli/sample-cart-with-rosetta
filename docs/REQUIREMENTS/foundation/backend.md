@@ -1,13 +1,13 @@
 # foundation/backend.md: Backend layer foundation (Spring Boot modular monolith)
 
-> Area: BE. Shared rules also apply: shared-quality.md, shared-api.md (as provider), shared-security.md (as resource server), shared-resilience.md (authorization-server calls). Terms: ../GLOSSARY.md.
+> Area: BE. Shared rules also apply: shared-quality.md, shared-api.md (as provider), shared-security.md (accepts the bff credential). The backend makes no outbound REST calls, so shared-resilience.md breaker rules do not apply to it. Terms: ../GLOSSARY.md.
 
 ## NFR-MAIN-0300: Backend package structure
 
 ```xml
 <req id="NFR-MAIN-0300" type="NFR" level="Subsystem" subsystem="backend" ticketId="" classification="technical"
      source="Inferred" priority="Must" verification="Test"
-     status="Approved" approved_by="miztli melgoza" changed="2026-11-28"
+     status="Approved" approved_by="miztli melgoza" changed="2026-11-29"
      depends="INT-API-0001"
      implementation="NotStarted">
   <title>Package structure of the backend</title>
@@ -26,7 +26,7 @@
     <criteria id="NFR-MAIN-0300.AC3" ears="unwanted" if="a hand-written class is placed in the generated-code folder" system="the backend build" shall="fail"/>
   </acceptance>
   <implementationNotes></implementationNotes>
-  <notes>Module `payment` is the payment-mock module of ARCHITECTURE. Root package name decided at scaffolding.</notes>
+  <notes>Module `payment` is the payment-mock module of ARCHITECTURE. Root package name decided at scaffolding. Generated-code folder: the build tool's generated-sources output (build/generated/openapi/ for Gradle, target/generated-sources/openapi/ for Maven), regenerated on every build and not committed.</notes>
 </req>
 ```
 

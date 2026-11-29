@@ -111,7 +111,7 @@
 ```xml
 <req id="NFR-MAIN-0005" type="NFR" level="System" ticketId="" classification="technical"
      source="User" priority="Must" verification="Test"
-     status="Approved" approved_by="miztli melgoza" changed="2026-11-28"
+     status="Approved" approved_by="miztli melgoza" changed="2026-11-29"
      depends="NFR-MAIN-0008"
      implementation="NotStarted">
   <title>Code complexity and size limits</title>
@@ -124,7 +124,7 @@
     <criteria id="NFR-MAIN-0005.AC4" ears="unwanted" if="a file has 401 lines" system="the project build" shall="fail"/>
   </acceptance>
   <implementationNotes></implementationNotes>
-  <notes>Line counting rule set by the chosen linter; record in tech specs.</notes>
+  <notes>Counting terms: Counted line, Sized function, Size-limited file (../GLOSSARY.md). Tools: ESLint max-lines and max-lines-per-function (skipBlankLines, skipComments) for TypeScript; Checkstyle MethodLength (countEmpty=false) and PMD NcssCount for Java.</notes>
 </req>
 ```
 

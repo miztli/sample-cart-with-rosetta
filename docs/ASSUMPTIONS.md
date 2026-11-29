@@ -49,7 +49,7 @@
 | A22 | Monitoring / logging | None; container logs only | H | gain.json, ARCHITECTURE |
 | A23 | CI pipeline | None now; GitHub Actions later | M | gain.json build_management |
 | A24 | Which parts run in Docker Compose | RESOLVED 2026-11-28 (user decision 2026-11-28): all services + Postgres + Temporal; each project also startable standalone | - | ARCHITECTURE#configuration, REQUIREMENTS NFR-PORT-0001..0002 |
-| A25 | Test frameworks per layer | Pick per layer at scaffold time | L | ARCHITECTURE#testing, TECHSTACK.md |
+| A25 | Test frameworks per layer | RESOLVED 2026-11-29 (user decision 2026-11-29): Vitest (TypeScript), JUnit 5 (Java), Playwright (E2E) | - | ARCHITECTURE#testing, TECHSTACK.md |
 | A26 | Cart lifetime / expiry | No expiry in v1 | M | CONTEXT#business-rules |
 | A27 | CODEMAP generator `agents/TEMP/gen-codemap.sh` is git-ignored and hard-codes an absolute path | Move to a tracked scripts dir, use relative root | M | ARCHITECTURE#how-tos |
 | A28 | Responsive / accessibility targets | Follow Figma; basic a11y | L | ARCHITECTURE#styling |
