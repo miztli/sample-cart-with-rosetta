@@ -7,7 +7,7 @@
 ## Status
 
 - TARGET, NOT IMPLEMENTED. Greenfield, 0 source files (2026-11-28).
-- Source of target: `initial-requirements.md` "Target architecture"; SDLC choices: `gain.json`.
+- Source of target: `requirements/initial-requirements.md` "Target architecture"; SDLC choices: `gain.json`.
 - Technical decisions A6-A10, A18 confirmed by user 2026-11-28. Service names `web`, `bff`, `backend` confirmed.
 
 ## Target topology
@@ -52,8 +52,8 @@ flowchart LR
 | Layer | Tech (target) | Responsibility (target) | Open |
 |---|---|---|---|
 | Design | Figma Make file -> Figma MCP | UI design source (`gain.json` `ux_project`) | Make-file MCP support, styling/tokens A19 |
-| web | Next.js Multi-Zones | `web/shell`: layout, header, cart badge; `web/catalog`: Home, Product details; `web/checkout`: Cart, Order details. Pages: `docs/CONTEXT.md#pages`. Talks only to bff | - |
-| bff | Node.js | REST/JSON API for the UI; aggregates backend calls per page | - |
+| web | Next.js Multi-Zones, TypeScript | `web/shell`: layout, header, cart badge; `web/catalog`: Home, Product details; `web/checkout`: Cart, Order details. Pages: `docs/CONTEXT.md#pages`. Only the Next.js server talks to bff (browser never does) | - |
+| bff | Node.js, TypeScript | REST/JSON API for the web server, contract-first OpenAPI; aggregates backend calls per page | - |
 | backend | Java 21, Spring Boot, one modular monolith | Modules `catalog`, `cart`, `order`, `payment-mock` + Temporal worker in the same app; REST/JSON, contract-first OpenAPI | Where totals are computed A1 |
 | Workflow | Temporal.io | Order submission saga only (see below); nothing else in v1 | Post-payment failure policy |
 | Data | PostgreSQL | Catalog, variants + stock, carts, orders; backend only. Money: decimal(10,2), USD (rules: `docs/CONTEXT.md#totals-and-money`) | Seeding A12, images A13 |
@@ -82,8 +82,19 @@ flowchart LR
 
 - Call chain is strictly web -> bff -> backend -> {Temporal, Postgres}. No layer skips.
 - Only backend talks to Postgres and Temporal. Zones never call backend directly.
-- Shopper identity: guest only, no auth in v1; cart id in a cookie, cart persisted in Postgres. Cookie issuer (web vs bff): tech specs.
+- Shopper identity: guest only, no shopper auth in v1; cart id in a cookie, cart persisted in Postgres. Cookie issuer (web vs bff): tech specs.
+- Browser calls only its own Next.js server; only the Next.js server calls bff. bff and backend are not exposed outside the Compose network.
 - Backend modules interact through module APIs, not each other's tables (modular monolith rule).
+
+## Cross-layer foundation
+
+- Source of truth: `docs/REQUIREMENTS/foundation/` (approved 2026-11-28). Summary only below.
+- Service auth: HTTP Basic, one credential per caller (web server -> bff, bff -> backend); each layer accepts only its expected caller; no authorization server. Plain HTTP inside Compose is an accepted local risk.
+- Contracts: bff and backend contract-first OpenAPI 3.1; human-reviewed before implementation; consumers use generated clients.
+- Errors: `{ correlationId, errors: [{ code, description }] }` with a fixed code catalog; upstream codes (502/503/504) only from bff.
+- Correlation ID: header `X-Correlation-Id`; created by web server, propagated to bff and backend, in every log line and error body.
+- Resilience: timeouts browser -> web 14 s, web -> bff 12 s, bff -> backend 10 s; circuit breaker per REST integration.
+- Quality gates per project: format, lint, types, complexity (<= 10, function <= 50 lines, file <= 400 lines, production code), unit + integration tests, branch coverage >= 90% (generated code excluded).
 
 ## Workspace structure
 
@@ -100,17 +111,31 @@ backend/      Spring Boot modular monolith (+ Temporal worker)
 compose file  PROPOSAL: repo root (alt: infra/); confirm at scaffolding
 ```
 
-- Rosetta layout: `docs/` (CONTEXT, ARCHITECTURE, ASSUMPTIONS, TODO, TECHSTACK, DEPENDENCIES, CODEMAP), `agents/` (IMPLEMENTATION, MEMORY, init state), `plans/<FEATURE>/` (specs + plans, not yet created), `agents/TEMP/` (scratch, git-ignored).
+- Rosetta layout: `docs/` (CONTEXT, ARCHITECTURE, ASSUMPTIONS, TODO, TECHSTACK, DEPENDENCIES, CODEMAP, REQUIREMENTS/), `agents/` (IMPLEMENTATION, MEMORY, init state), `plans/<FEATURE>/` (specs + plans, not yet created), `agents/TEMP/` (scratch, git-ignored).
 
 ## Configuration
 
 - Per-environment config via env vars; `.env*` git-ignored, `.env.example` allowed (`.gitignore`).
 - Environments: local only for now (`gain.json` hosting = Local, Docker Compose).
+- Runtime: full stack starts with one Docker Compose command; each project also starts standalone with its own toolchain (NFR-PORT-0001, NFR-PORT-0002).
+- Secrets (Basic credentials, DB password) only via env; never in tracked files or logs.
+- Basic credential env vars (naming standard: `inbound_` = credential this service accepts, `outbound_` = credential this service sends):
+
+| Project | Inbound (checks `Authorization` header against) | Outbound (sends in `Authorization` header) |
+|---|---|---|
+| web zones | - | `outbound_basic_auth_user`, `outbound_basic_auth_secret` (to bff) |
+| bff | `inbound_basic_auth_user`, `inbound_basic_auth_secret` (web server credential) | `outbound_basic_auth_user`, `outbound_basic_auth_secret` (to backend) |
+| backend | `inbound_basic_auth_user`, `inbound_basic_auth_secret` (bff credential) | - |
+
+- Pairing: web `outbound_*` = bff `inbound_*`; bff `outbound_*` = backend `inbound_*`. bff refuses to start if its inbound and outbound credentials are equal (NFR-SEC-0007).
 
 ## Testing
 
-- Levels: unit, integration, e2e; all in-repo (`gain.json`). Performance tests: none.
-- Frameworks per layer: undecided (A25). Test entry point: none yet.
+- Levels: unit, integration (real Postgres/Temporal; other layers stubbed per contract), e2e (web only, real browser, full stack); all in-repo. Performance tests: none.
+- Coverage: branch >= 90% per project, unit + integration together. Rules: `docs/REQUIREMENTS/foundation/shared-quality.md`.
+- Frameworks: TypeScript projects use Vitest (V8 coverage), React Testing Library and MSW for contract stubs; backend uses JUnit 5, AssertJ, Mockito, Testcontainers (PostgreSQL), Temporal TestWorkflowEnvironment and JaCoCo; E2E uses Playwright. Test entry point: one full-check command per project, not yet created.
+- Size limits: counted lines and sized functions as defined in `docs/REQUIREMENTS/GLOSSARY.md`; ESLint for TypeScript, Checkstyle and PMD NcssCount for Java.
+- Backend generated code: build output only (`build/generated/openapi/`), not committed.
 
 ## Styling
 

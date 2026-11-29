@@ -12,17 +12,18 @@
 
 ## Target (planned, not yet implemented)
 
-Source: `initial-requirements.md`; decisions confirmed 2026-11-28. Architecture: `docs/ARCHITECTURE.md`.
+Source: `requirements/initial-requirements.md`; decisions confirmed 2026-11-28. Architecture: `docs/ARCHITECTURE.md`.
 
 | Layer | Technology | Version |
 |---|---|---|
-| UI | Next.js Multi-Zones (zones: shell, catalog, checkout); designs from Figma Make via Figma MCP | latest stable at scaffold |
-| BFF | Node.js; REST/JSON | latest LTS at scaffold |
-| Backend | Java 21, Spring Boot modular monolith; REST/JSON, contract-first OpenAPI | Java 21 (fixed); Spring Boot latest stable at scaffold |
+| UI | Next.js Multi-Zones, TypeScript (zones: shell, catalog, checkout); designs from Figma Make via Figma MCP | latest stable at scaffold |
+| BFF | Node.js, TypeScript; REST/JSON, contract-first OpenAPI 3.1 | latest LTS at scaffold |
+| Backend | Java 21, Spring Boot modular monolith, Gradle (wrapper committed); REST/JSON, contract-first OpenAPI | Java 21 (fixed); Spring Boot latest stable at scaffold |
 | Workflow | Temporal.io (server + Java SDK worker in backend) | latest stable at scaffold |
 | Database | PostgreSQL | latest stable at scaffold |
 | Hosting | Local Docker Compose | latest stable at scaffold |
-| Tests | Unit, integration, e2e (in-repo); frameworks A25 | TBD |
+| Tests | TypeScript: Vitest (V8 coverage), React Testing Library, MSW. Java: JUnit 5, AssertJ, Mockito, Testcontainers, Temporal TestWorkflowEnvironment, JaCoCo. E2E: Playwright. Branch coverage >= 90% per project | latest stable at scaffold |
+| Code quality | TypeScript: ESLint, Prettier. Java: Checkstyle, PMD (NcssCount) | latest stable at scaffold |
 | AI tooling | Claude Code, Rosetta plugin | Rosetta 3.1.21 |
 
 ## Version policy

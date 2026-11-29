@@ -7,7 +7,7 @@
 ## Baseline (2026-11-28)
 
 - Nothing implemented. 0 source files, no package manifests, no build/run/test commands.
-- Present: requirements (`initial-requirements.md`), SDLC setup (`gain.json`), Rosetta docs (`docs/`, `agents/`), JetBrains config (`.idea/`).
+- Present: requirements (`requirements/initial-requirements.md`), SDLC setup (`gain.json`), Rosetta docs (`docs/`, `agents/`), JetBrains config (`.idea/`).
 - web, bff, backend, Temporal, Postgres: not started (target only).
 
 ## Change log
@@ -19,3 +19,7 @@
 ### Workspace init (Rosetta 3.1.21): DONE, 2026-11-28
 
 - Added docs: CONTEXT, ARCHITECTURE, ASSUMPTIONS, TODO, TECHSTACK, DEPENDENCIES, CODEMAP; agents: IMPLEMENTATION, MEMORY; `gain.json`; `.gitignore`, `.prettierignore`.
+
+### Foundation requirements (Rosetta requirements-authoring-flow): DONE, 2026-11-28
+
+- Added `docs/REQUIREMENTS/` (INDEX, CHANGES, GLOSSARY, QUESTIONS, foundation/*): 41 approved units, 4 removed. Synced ARCHITECTURE, TECHSTACK, ASSUMPTIONS (A24), TODO. No code yet.

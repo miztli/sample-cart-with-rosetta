@@ -8,7 +8,7 @@ Target (not built): Next.js Multi-Zones micro frontends -> Node.js BFF -> Spring
 
 ## Docs
 
-- Raw requirements: `initial-requirements.md`
+- Raw requirements: `requirements/initial-requirements.md`
 - Business context: `docs/CONTEXT.md`
 - Target architecture: `docs/ARCHITECTURE.md`
 - Decisions and open questions: `docs/ASSUMPTIONS.md`
