@@ -18,7 +18,7 @@
 - Source: `requirements/initial-requirements.md` + decisions in `docs/CONTEXT.md`; use Rosetta requirements-authoring-flow. Foundation requirements done (`docs/REQUIREMENTS/foundation/`); page requirements pending.
 
 ### HIGH | before scaffolding | Tech specs for foundation | plans/
-- Decide: backend build tool (Gradle or Maven). Done: correlation header `X-Correlation-Id`, Basic credential env vars (ARCHITECTURE#configuration), line-counting rule (GLOSSARY), test frameworks (A25), backend generated-code folder (build output).
+- Done: backend build tool (Gradle), correlation header `X-Correlation-Id`, Basic credential env vars (ARCHITECTURE#configuration), line-counting rule (GLOSSARY), test frameworks (A25), backend generated-code folder (build output).
 
 ### MEDIUM | at scaffolding | Scaffold web/{shell,catalog,checkout}, bff/, backend/ + Docker Compose; pin exact versions; per-service build/test commands | ARCHITECTURE.md#how-tos
 - Layout: ARCHITECTURE.md#workspace-structure. Versions: TECHSTACK.md#version-policy. Then regenerate CODEMAP, fill DEPENDENCIES.

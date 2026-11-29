@@ -26,7 +26,7 @@
     <criteria id="NFR-MAIN-0300.AC3" ears="unwanted" if="a hand-written class is placed in the generated-code folder" system="the backend build" shall="fail"/>
   </acceptance>
   <implementationNotes></implementationNotes>
-  <notes>Module `payment` is the payment-mock module of ARCHITECTURE. Root package name decided at scaffolding. Generated-code folder: the build tool's generated-sources output (build/generated/openapi/ for Gradle, target/generated-sources/openapi/ for Maven), regenerated on every build and not committed.</notes>
+  <notes>Module `payment` is the payment-mock module of ARCHITECTURE. Root package name decided at scaffolding. Generated-code folder: build/generated/openapi/ (Gradle build output), regenerated on every build and not committed.</notes>
 </req>
 ```
 

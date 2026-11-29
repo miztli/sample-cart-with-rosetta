@@ -18,7 +18,7 @@ Source: `requirements/initial-requirements.md`; decisions confirmed 2026-11-28. 
 |---|---|---|
 | UI | Next.js Multi-Zones, TypeScript (zones: shell, catalog, checkout); designs from Figma Make via Figma MCP | latest stable at scaffold |
 | BFF | Node.js, TypeScript; REST/JSON, contract-first OpenAPI 3.1 | latest LTS at scaffold |
-| Backend | Java 21, Spring Boot modular monolith; REST/JSON, contract-first OpenAPI | Java 21 (fixed); Spring Boot latest stable at scaffold |
+| Backend | Java 21, Spring Boot modular monolith, Gradle (wrapper committed); REST/JSON, contract-first OpenAPI | Java 21 (fixed); Spring Boot latest stable at scaffold |
 | Workflow | Temporal.io (server + Java SDK worker in backend) | latest stable at scaffold |
 | Database | PostgreSQL | latest stable at scaffold |
 | Hosting | Local Docker Compose | latest stable at scaffold |
