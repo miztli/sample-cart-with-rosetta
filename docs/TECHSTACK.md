@@ -1,0 +1,30 @@
+# TECHSTACK
+
+> Purpose: technology stack per layer, detected (current) and planned (target).
+> Content: current detection, target table with versions, version policy. Versions TBD unless stated.
+> Style: terse bullets and table, greppable headers.
+
+## Current (detected)
+
+- Languages/frameworks: none (no source code)
+- Package managers, build tools, runtimes: none
+- Tracked content: Markdown requirements and state, `gain.json`, JetBrains IDE config (`.idea/`)
+
+## Target (planned, not yet implemented)
+
+Source: `initial-requirements.md`; decisions confirmed 2026-11-28. Architecture: `docs/ARCHITECTURE.md`.
+
+| Layer | Technology | Version |
+|---|---|---|
+| UI | Next.js Multi-Zones (zones: shell, catalog, checkout); designs from Figma Make via Figma MCP | latest stable at scaffold |
+| BFF | Node.js; REST/JSON | latest LTS at scaffold |
+| Backend | Java 21, Spring Boot modular monolith; REST/JSON, contract-first OpenAPI | Java 21 (fixed); Spring Boot latest stable at scaffold |
+| Workflow | Temporal.io (server + Java SDK worker in backend) | latest stable at scaffold |
+| Database | PostgreSQL | latest stable at scaffold |
+| Hosting | Local Docker Compose | latest stable at scaffold |
+| Tests | Unit, integration, e2e (in-repo); frameworks A25 | TBD |
+| AI tooling | Claude Code, Rosetta plugin | Rosetta 3.1.21 |
+
+## Version policy
+
+- Use latest stable/LTS at scaffolding time; pin exact versions then (lockfiles, build files, image tags) and record them in the table above. No floating `latest` tags.
